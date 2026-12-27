@@ -61,4 +61,4 @@ python .agents/skills/short-drama-studio/scripts/studio.py finish work/A.mp4 wor
 ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact work/final.mp4
 ~~~
 
-告知を指定された場合だけ、finishに `--end work/end.mp4` を追加する。テストと同じフォントで字幕を検証する。
+全話の本編生成後にチャットで確認し、西新宿個別指導塾の3秒Vを希望された話だけ、finishに `--end work/end.mp4` を追加する。テストと同じフォントで字幕を検証する。
