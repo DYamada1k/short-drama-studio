@@ -1,4 +1,4 @@
 interface:
   display_name: "ショートドラマ制作室"
   short_description: "テーマから縦型ドラマの脚本と前後編の生成指示を作り、つなぎと字幕を確認します"
-  default_prompt: "$short-drama-studio で身近な出来事を30秒の縦型ドラマにしてください。まず台本と生成指示まで。"
+  default_prompt: "$short-drama-studio で私が決めたテーマを30秒の縦型ドラマにしてください。未指定ならテーマだけ聞いてください。まず台本と生成指示まで。"
