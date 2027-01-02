@@ -2,7 +2,9 @@
 **/__pycache__/
 *.pyc
 .env*
-*.mp4
+*.[mM][pP]4
+!/.agents/skills/short-drama-studio/assets/nishishinjuku.mp4
+!/.agents/skills/short-drama-studio/assets/inshijuku.mp4
 *.wav
 *.mp3
 *.png

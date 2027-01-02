@@ -1,6 +1,6 @@
 # Windows 11 初期設定 ｜ Workが実行する手順
 
-READMEの初期設定を依頼された場合に使う。利用者にシェルの入力を求めず、以下の処理はWorkが行う。各手順の結果を確認し、失敗したまま成功を報告しない。コマンド例のパスは実際の場所に合わせる。
+READMEの初期設定を依頼された場合に使う。利用者にシェルの入力を求めず、以下の処理はWorkが行う。各手順の結果を確認し、失敗したまま成功を報告しない。コマンド例のパスは実際の場所に合わせる。 見積もり・承認後の生成・取得にも同じ原則を適用し、[Dreamina CLIの手順](.agents/skills/short-drama-studio/references/dreamina.md)でWork自身がコマンドを実行する。
 
 ## 失敗したときの共通ルール
 
@@ -56,17 +56,16 @@ Get-Content -LiteralPath $installer -Encoding UTF8
 1. 公式CLIで briefing、auth account、canvas current を確認。利用できる認証は再利用。接続エラーや未選択のキャンバスを未ログイン扱いしない。
 2. 未認証のときだけ `dreamina-canvas auth login --non-interactive --format json` を実行。返された公式の認証リンクを本人に提示。AIはリンクを開かず、画面を読み取らない。本人がブラウザでログインし、連携を許可する。
 3. authorization_required の場合は同じプロファイルで直ちに auth wait を開始。data.challenge.deviceCode を内部で受け渡し、最大5分待つ。端末コード・トークン・生の応答を会話や共有ファイルに転記しない。パスワードやワンタイムコードを聞かない。
-4. auth account で完了を確認し、個人・チームの利用先、残高、model ls --type video と選択モデルの詳細で対応画質や秒数を確認する。モデルが使えない場合は代替案を提示し、選択を待つ。
+4. auth account で完了を確認し、個人・チームの利用先、残高、model ls --type video と選択モデルの詳細で縦9:16、30秒×1本に対応する画質とモードを確認する。30秒に対応しない場合は分割せず、理由と代替案を提示し、選択を待つ。
 5. ローカルテストの結果、Dreamina連携の成否、未完了項目を簡潔に返す。セットアップだけの依頼ならここで終了。自動生成や素材登録はしない。
 
 ## 制作時のローカル操作例
 
-実制作を依頼された場合に使用。時刻、入力、フォントは素材の実測と手順3に合わせる。最初の音声が悠斗、二つ目が陸。既存の出力を上書きしない。
+以下は第1話に「院試塾」を指定した例。全話の本編ができてから、宣伝Vが未指定なら西新宿個別指導塾・院試塾・入れないの3択を一度だけ確認する。指定に合わせて `--promo` を `nishishinjuku`・`inshijuku`・`none` のいずれかに置き換える。既存の出力は上書きしない。
 
 ~~~powershell
-python .agents/skills/short-drama-studio/scripts/studio.py bridge work/A.mp4 work/refs --voice 9.05 11.95 --voice 0.05 2.95
-python .agents/skills/short-drama-studio/scripts/studio.py finish work/A.mp4 work/B.mp4 --csv work/lines.csv --font "Meiryo" --out work/final.mp4
-ffprobe -v error -show_entries stream=codec_name,width,height,duration -of compact work/final.mp4
+python .agents/skills/short-drama-studio/scripts/studio.py finish work/ep-001/raw.mp4 --csv work/ep-001/lines.csv --font "Meiryo" --promo inshijuku --out work/ep-001/final.mp4
+ffprobe -v error -show_entries stream=codec_name,width,height,duration,nb_frames -of compact work/ep-001/final.mp4
 ~~~
 
-全話の本編生成後にチャットで確認し、西新宿個別指導塾の3秒Vを希望された話だけ、finishに `--end work/end.mp4` を追加する。テストと同じフォントで字幕を検証する。
+同梱素材を含む3択の動作検証には `python tools/check.py --test-promos` を使う。合成した30秒の動画で、宣伝なしの30秒と2種類の宣伝付き33秒を確認する。Dreaminaには接続しない。
